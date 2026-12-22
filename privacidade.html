@@ -21,9 +21,9 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line);
 <body><main>
 <nav><a href="index.html">Cotou</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de Uso</a></nav>
 <h1>Política de Privacidade</h1>
-<p class="sub">Atualizada em 10/11/2026</p>
+<p class="sub">Atualizada em 22/12/2026</p>
 <h2>Resumo</h2>
-<p>O Cotou tem duas versões. Na <b>versão 2 (sem conta)</b>, tudo fica só no seu celular. Na <b>versão 3 (com conta)</b>, você entra com o Google ou com e-mail e senha, e suas listas, compras e notas ficam guardadas na sua conta, para não se perderem ao trocar de celular.</p>
+<p>O Cotou tem duas versões. Na <b>versão 2 (sem conta)</b>, tudo fica só no seu celular. Na <b>versão 3 (com conta)</b>, você entra com o Google ou com e-mail e senha, e suas listas, compras e notas ficam guardadas na sua conta, para não se perderem ao trocar de celular. A versão 3 pode ser usada no app Android ou <b>pela internet</b>, em app.cotou.app (por exemplo, no iPhone).</p>
 <p>Nas duas, o Cotou não vende seus dados e não guarda o seu CPF.</p>
 
 <h2>Versão 2 (sem conta)</h2>
@@ -45,8 +45,16 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line);
 <p><b>Ao atualizar da versão 2 para a 3:</b> o app novo encontra no celular os dados que a versão 2 guardou (lista da próxima compra, “Sempre compro”, CEP, mercados escolhidos, vale-alimentação, notas fiscais e compras) e, depois que você entra na conta, pergunta o que você quer trazer para ela. Só vai para a conta o que você deixar marcado. As notas fiscais trazidas da versão 2 ficam só na sua conta e não entram nos preços compartilhados. Os dados da versão 2 continuam no celular até você desinstalar o app.</p>
 <p><b>Fale com a gente:</b> na versão 3, em Perfil › Fale com a gente, você pode mandar uma sugestão, um elogio, uma reclamação ou avisar de um problema. Guardamos o tipo, o texto que você escreveu, a data, a versão do app e o sistema do celular (para entender problemas), ligados à sua conta, para podermos responder: a resposta aparece no próprio app. Se você marcar “Também pode me responder por e-mail”, a equipe vê o e-mail da sua conta para responder por lá. As mensagens são apagadas junto com a conta.</p>
 
+<h2 id="pela-internet">Cotou pela internet (app.cotou.app)</h2>
+<p>É a versão 3 aberta no navegador, com a mesma conta. Vale tudo o que está em “Versão 3 (com conta)”, com estas diferenças:</p>
+<p><b>Busca de preços pelo nosso servidor:</b> no app Android, o seu celular consulta os sites dos mercados. Pela internet, quem consulta é o servidor do Cotou, que fica no Supabase. Ele recebe o seu CEP, os itens pesquisados e os mercados escolhidos, faz a consulta e devolve os preços. Os mercados recebem o CEP e os produtos, mas não o endereço IP do seu aparelho.</p>
+<p><b>Limite de uso:</b> para evitar abuso, guardamos qual conta pediu a busca, quando e quantos itens pesquisou, sem dizer quais. Esse registro é apagado automaticamente em até 2 dias, ou antes, se você excluir a conta.</p>
+<p><b>Hospedagem:</b> as páginas são entregues pelo Cloudflare, que recebe dados técnicos da conexão, como o endereço IP e o tipo de navegador, para entregar as páginas e proteger o serviço.</p>
+<p><b>No seu navegador:</b> fica guardado o que mantém você conectado, algumas preferências do app e a última pesquisa de preços (com o CEP, os itens pesquisados e os preços). Ao sair da conta, você deixa de estar conectado, mas a última pesquisa continua nesse navegador até você apagar os dados do site. Em aparelho de outra pessoa, apague esses dados depois de usar.</p>
+<p><b>O que não funciona nesta versão:</b> a leitura da nota fiscal pelo QR code e as notificações.</p>
+
 <h2>Este site (cotou.app)</h2>
-<p>O site usa o Cloudflare Web Analytics para contar visitas: quantas pessoas abriram cada página, de qual país e de que tipo de aparelho. Não usa cookies, não guarda o seu endereço IP e não identifica quem visitou. O app não usa esse serviço.</p>
+<p>O site usa o Cloudflare Web Analytics para contar visitas: quantas pessoas abriram cada página, de qual país e de que tipo de aparelho. Não usa cookies, não guarda o seu endereço IP e não identifica quem visitou. O app não usa esse serviço, nem no Android nem pela internet.</p>
 
 <h2>Com quem o app se comunica (as duas versões)</h2>
 <p>Sites dos supermercados: para consultar preços e entrega. Eles recebem o CEP e os produtos pesquisados, como aconteceria se você usasse o site deles.</p>
@@ -54,11 +62,14 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line);
 <p>Open Food Facts: para identificar produtos pelo código de barras.</p>
 <p>Portais das Secretarias da Fazenda: para abrir a nota fiscal lida pelo QR code.</p>
 <p>Expo (EAS Update): para baixar as atualizações do app.</p>
+<p>Supabase: para o login, para guardar os dados da conta e, pela internet, para a busca de preços (versão com conta).</p>
+<p>Cloudflare: para entregar as páginas do Cotou pela internet.</p>
+<p>jsDelivr: pela internet, para baixar o leitor de código de barras quando você usa a câmera. Recebe dados técnicos da conexão, não a imagem nem o código lido.</p>
 <p>Google: para o login com a conta Google (versão com conta).</p>
 <p>Cloudflare Turnstile: para a verificação contra robôs ao criar a conta, entrar e pedir nova senha (versão com conta).</p>
 <p>Google Maps, Waze ou outro app de mapa: só quando você toca em “Como chegar”, o app escolhido recebe o endereço do mercado (não o seu).</p>
 
-<h2>Permissões do celular</h2>
+<h2>Permissões do celular ou do navegador</h2>
 <p>Localização: usada só quando você toca em “Localização” ou “Usar minha localização”, para descobrir o seu CEP.</p>
 <p>Câmera: usada só para ler o código de barras de produtos e o QR code da nota fiscal. Nenhuma imagem é guardada.</p>
 <p>Notificações: na versão sem conta, só se você ligar “Avisar promoções da sua lista”; com itens na lista, o próprio celular confere os preços dela uma vez por dia, em segundo plano. Na versão com conta, para avisar quando a pesquisa de preços terminar com o app em segundo plano. Nas duas, as notificações são geradas no próprio celular.</p>
