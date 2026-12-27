@@ -1,308 +1,216 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cotou</title>
-<meta name="description" content="Anote o que acabou. O Cotou confere os preços todo dia e diz onde sua compra sai mais barata.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="icon" href="favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="icone-512.png">
+<meta name="description" content="Anote o que acabou. O Cotou confere os preços dos mercados que entregam no seu CEP e diz onde sua compra sai mais barata hoje.">
+<link rel="canonical" href="https://cotou.app/">
 <meta property="og:title" content="Cotou">
-<meta property="og:description" content="Anote o que acabou. O Cotou confere os preços todo dia e diz onde sua compra sai mais barata.">
+<meta property="og:description" content="Anote o que acabou. O Cotou confere os preços dos mercados que entregam no seu CEP e diz onde sua compra sai mais barata hoje.">
 <meta property="og:image" content="https://cotou.app/icone-512.png">
 <meta property="og:url" content="https://cotou.app/">
-<meta name="theme-color" content="#0B7A4B">
+<meta name="theme-color" content="#12A866">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="icone-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <style>
-/* Layout: uma coluna estreita no celular; no computador, a abertura vira duas colunas (texto + celular). */
-:root {
-  --bg: #FFFFFF;
-  --chao: #F2F6F4;      /* faixas alternadas */
-  --tinta: #13201B;     /* texto principal, verde quase preto */
-  --suave: #4C5A54;     /* texto secundário */
-  --linha: #DCE5E0;
-  --verde: #0B7A4B;     /* marca */
-  --verdeForte: #075E39;
-  --verdeClaro: #E4F3EB;
-  --moeda: #E8A317;     /* amarelo da moeda do ícone */
-  --sobreVerde: #FFFFFF;
-  --celular: #13201B;
-  --f: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+:root{color-scheme:light;--topo:#12A866;--base:#0B7A4B;--fundo:#064A2D;--moeda:#FFE08A;--ouro:#E8A317;--tinta:#0C1A14;--cinza:#4C6156;--menta:#E3F4EA;--linha:#D8E7DE;--lado:max(5vw,20px,env(safe-area-inset-left,0px))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:66px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--tinta);font:500 17px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{line-height:1.06;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(2rem,4.2vw,3.25rem)}h3{font-size:1.3rem;letter-spacing:-.02em;line-height:1.2}
+a{color:var(--base);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:10px}
+.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:9;background:#fff;padding:12px 16px}
+.miolo{max-width:1240px;margin:auto}
+.faixa{padding:clamp(64px,9vw,120px) var(--lado)}
+
+header{position:fixed;inset:0 0 auto;z-index:5;padding:12px var(--lado);color:#fff;transition:background .3s}
+header.solto{background:rgba(7,92,57,.94)}
+header .miolo{display:flex;align-items:center;gap:24px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.04em;color:inherit;text-decoration:none}
+.marca img{width:36px;height:36px;border-radius:10px}
+header nav{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:15px;font-weight:700}
+header nav a:not(.botao){color:#fff;text-decoration:none;padding:12px 0}
+header nav a:not(.botao):hover{text-decoration:underline}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:16px;background:#fff;color:var(--base);font-family:inherit;font-weight:800;font-size:16px;line-height:1.1;text-decoration:none;box-shadow:0 5px 0 rgba(3,50,29,.35);transition:transform .15s,box-shadow .15s}
+.botao:hover{transform:translateY(-2px);box-shadow:0 7px 0 rgba(3,50,29,.35)}
+.botao:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(3,50,29,.35)}
+.botao svg{width:18px;height:18px}
+.botao.contorno{background:rgba(3,60,35,.35);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.botao.verde{background:var(--base);color:#fff}
+header .botao{min-height:44px;padding:0 18px;font-size:15px;border-radius:13px;box-shadow:none}
+
+/* A história: um palco 3D preso na tela, com os textos passando por cima */
+.historia{position:relative;color:#fff;background:linear-gradient(#12A866,#0E9259 35%,#0B7A4B 70%,#064A2D)}
+.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.palco canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:pan-y;cursor:grab}
+.palco canvas:active{cursor:grabbing}
+.palco::before{content:"";position:absolute;width:min(90vw,860px);aspect-ratio:1;right:-4%;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,240,180,.42),rgba(255,240,180,0) 62%)}
+.reserva{position:absolute;right:14%;top:14%;height:76%;border-radius:36px;border:10px solid #10231A;box-shadow:0 40px 70px -30px rgba(0,30,16,.8)}
+.com3d .reserva{display:none}
+body:not(.com3d) canvas{display:none}
+.textos{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.cenaTexto{min-height:100vh;min-height:100svh;padding:92px var(--lado) 40px;display:flex;align-items:center}
+.cenaTexto>div{width:100%;max-width:1240px;margin:auto}
+.cenaTexto .bloco{max-width:560px}
+.cenaTexto a,.cenaTexto button{pointer-events:auto}
+h1{font-size:clamp(2.35rem,5.1vw,4.3rem)}
+.cenaTexto p{margin-top:18px;font-size:clamp(1.05rem,1.4vw,1.22rem);max-width:33em}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.demo{margin-top:30px;max-width:520px}
+.demo b{display:block;font-size:16px}
+.fichas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fichas button{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:rgba(3,60,35,.42);color:#fff;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);transition:background .2s,transform .15s}
+.fichas button:hover{transform:translateY(-2px);background:rgba(3,60,35,.62)}
+.fichas button[aria-pressed=true]{background:var(--moeda);color:#3A2A00;box-shadow:none}
+.demo output{display:block;margin-top:12px;min-height:3.1em;font-size:15px;font-weight:600}
+.demo output strong{color:var(--moeda);font-weight:800}
+
+.faixa.clara{background:#fff}.faixa.menta{background:var(--menta)}
+.abre{max-width:760px;margin-bottom:clamp(32px,4vw,56px)}.abre p{margin-top:16px;font-size:1.12rem;color:var(--cinza)}
+.recursos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.recursos li{grid-column:span 4;border-radius:28px;padding:28px;background:var(--menta);display:flex;flex-direction:column;gap:10px;transform-style:preserve-3d;transition:transform .25s}
+.recursos p{color:var(--cinza)}
+.recursos .casa{grid-column:span 7;background:var(--base);color:#fff}.recursos .casa p,.recursos .notas p{color:inherit}
+.recursos .notas{grid-column:span 5;background:var(--moeda);color:#352700}
+.recursos svg{width:34px;height:34px;color:var(--base)}
+.linhaCasa{margin-top:auto;padding-top:22px;display:grid;gap:8px}
+.linhaCasa div{display:flex;align-items:center;gap:12px;background:#fff;color:var(--tinta);border-radius:14px;padding:11px 14px;font-weight:700;font-size:15px}
+.linhaCasa i{margin-left:auto;font-style:normal;font-size:13px;font-weight:600;color:var(--cinza)}
+.linhaCasa span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--topo);font-size:13px;font-weight:800;flex:none}
+.linhaCasa div:nth-child(2) span{background:#B7690B}
+.barras{margin-top:auto;padding-top:22px;display:grid;gap:12px;font-weight:700;font-size:15px}
+.barras div{display:grid;grid-template-columns:1fr auto;gap:4px}
+.barras u{grid-column:1/-1;height:16px;border-radius:8px;background:rgba(53,39,0,.18);text-decoration:none}
+.barras u::after{content:"";display:block;height:100%;width:var(--w);border-radius:8px;background:#352700}
+.nota{font-size:13px!important;margin-top:4px}
+
+.iphone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,88px);align-items:center}
+.iphone p{margin-top:16px;color:var(--cinza)}.iphone .botao{margin-top:26px}
+.passos li{display:flex;gap:18px;align-items:center;padding:20px 0;border-bottom:2px solid #C4E2D1}
+.passos li:last-child{border:0}
+.passos svg{flex:none;width:64px;height:64px;padding:16px;border-radius:20px;background:#fff;color:var(--base);box-shadow:0 6px 0 #C4E2D1}
+.passos b{display:block;font-size:1.12rem}.passos span{color:var(--cinza)}
+
+.privada{background:var(--fundo);color:#fff}
+.privada .miolo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.privada a{color:var(--moeda);font-weight:700;display:inline-block;margin-top:14px}
+.duvidas{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px;padding:20px 0;font-weight:800;font-size:1.12rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;line-height:1;color:var(--base);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details{border-bottom:2px solid var(--linha)}details p{padding:0 0 22px;color:var(--cinza);max-width:42em}
+
+.final{position:relative;color:#fff;background:linear-gradient(#0B7A4B,#12A866);overflow:hidden}
+.final .miolo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:min(82vh,720px)}
+.final p{margin-top:16px;font-size:1.12rem;max-width:30em}
+#sacola{position:relative;height:min(74vh,620px)}#sacola canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:pan-y}
+#sacola img{display:block;margin:12% auto 0;width:180px;border-radius:44px}.com3d #sacola img{display:none}
+footer{background:var(--fundo);color:#CFE9DB;padding:32px var(--lado);font-size:15px}
+footer .miolo{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}footer a{color:#fff;padding:8px 0}footer .marca{margin-right:auto;text-decoration:none}
+
+@media(max-width:860px){
+  header nav a:not(.botao){display:none}
+  .palco::before{right:-20%;top:66%}
+  .reserva{right:50%;transform:translateX(50%);top:58%;height:70%}
+  .cenaTexto{align-items:flex-end;padding:84px 16px 22px}
+  .cenaTexto>div{margin:0 auto}
+  .cenaTexto:first-child{align-items:stretch;padding:80px 20px 14px}
+  .cenaTexto:first-child>div{display:flex}
+  .cenaTexto:first-child .bloco{display:flex;flex-direction:column;width:100%;max-width:none}
+  h1{font-size:clamp(1.85rem,8.4vw,2.9rem)}
+  .cenaTexto:first-child .demo{margin:auto -6px 0;padding:14px 14px 12px;border-radius:24px;background:#05462B;max-width:none}
+  .demo b{font-size:15px}.demo output{font-size:14px;margin-top:10px}.fichas{gap:7px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.fichas button{padding:0 14px;flex:none}
+  .cenaTexto:not(:first-child) .bloco{background:#fff;color:var(--tinta);border-radius:26px;padding:22px 22px 24px;box-shadow:0 20px 40px -20px rgba(0,30,16,.6);margin:auto;max-width:520px}
+  .cenaTexto:not(:first-child) p{margin-top:8px;color:var(--cinza)}
+  .cenaTexto h2{font-size:1.75rem}
+  .cenaTexto:first-child p{margin-top:10px;font-size:1rem}.acoes{margin-top:14px}
+  .cenaTexto:first-child .contorno{display:none}
+  .recursos li,.recursos .casa,.recursos .notas{grid-column:1/-1}
+  .iphone,.privada .miolo,.duvidas,.final .miolo{grid-template-columns:minmax(0,1fr)}
+  .final .miolo{padding-top:0}#sacola{height:380px}
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0E1613; --chao: #141F1B; --tinta: #EAF2EE; --suave: #A9B8B1; --linha: #27342F;
-    --verde: #2FA36F; --verdeForte: #7FD3AA; --verdeClaro: #17302A; --moeda: #F0B43A; --sobreVerde: #06130D; --celular: #000000;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0E1613; --chao: #141F1B; --tinta: #EAF2EE; --suave: #A9B8B1; --linha: #27342F;
-  --verde: #2FA36F; --verdeForte: #7FD3AA; --verdeClaro: #17302A; --moeda: #F0B43A; --sobreVerde: #06130D; --celular: #000000;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-img { max-width: 100%; }
-body { background: var(--bg); color: var(--tinta); font-family: var(--f); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-a { color: var(--verdeForte); }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--moeda); outline-offset: 3px; border-radius: 6px; }
-.miolo { max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
-h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
-p { margin: 0; }
-
-/* topo */
-.topo { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linha); }
-.topo .miolo { display: flex; align-items: center; gap: 16px; padding-block: 12px; }
-.marca { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; color: var(--tinta); text-decoration: none; }
-.marca svg { width: 36px; height: 36px; flex-shrink: 0; }
-.topo nav { margin-left: auto; display: flex; gap: 20px; align-items: center; font-size: 15px; font-weight: 600; }
-.topo nav a { color: var(--suave); text-decoration: none; }
-.topo nav a.botao { color: var(--sobreVerde); }
-@media (max-width: 640px) { .topo nav a:not(.botao) { display: none; } }
-.botao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--verde); color: var(--sobreVerde); font-weight: 700; text-decoration: none; border-radius: 14px; padding: 12px 20px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
-.botao:hover { background: var(--verdeForte); }
-.botao.leve { background: var(--verdeClaro); color: var(--verdeForte); }
-.topo .botao { padding: 9px 16px; font-size: 15px; }
-
-/* abertura */
-.abertura .miolo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: center; padding-block: 64px 72px; }
-@media (max-width: 860px) { .abertura .miolo { grid-template-columns: minmax(0, 1fr); padding-block: 36px 48px; gap: 36px; } }
-.abertura h1 { font-size: clamp(38px, 6vw, 64px); font-weight: 800; }
-.abertura h1 em { font-style: normal; color: var(--verde); }
-.abertura .sub { margin-top: 18px; font-size: 19px; color: var(--suave); max-width: 34em; }
-.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.selos { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; font-size: 14px; font-weight: 600; color: var(--suave); }
-.selos span { display: inline-flex; gap: 6px; align-items: center; }
-.selos svg { width: 16px; height: 16px; color: var(--verde); }
-
-/* celular de exemplo (feito em HTML, preços de exemplo) */
-.celular { justify-self: center; width: min(340px, 100%); background: var(--celular); border-radius: 44px; padding: 12px; box-shadow: 0 30px 60px -20px rgba(7, 40, 26, 0.45); }
-.tela { background: #FFFFFF; color: #13201B; border-radius: 34px; padding: 22px 18px 20px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
-.tela .titulo { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
-.tela .det { color: #56635D; font-size: 12.5px; }
-.cartao { background: #E4F3EB; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
-.segmento { display: grid; grid-template-columns: 1fr 1fr; background: #FFFFFF; border-radius: 12px; padding: 3px; font-size: 12.5px; font-weight: 700; text-align: center; margin-bottom: 6px; }
-.segmento span { padding: 7px 0; border-radius: 9px; color: #56635D; }
-.segmento span.on { background: #FFFFFF; color: #13201B; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-.cartao .rot { color: #075E39; font-weight: 700; font-size: 12.5px; }
-.cartao .valor { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.cartao .comp { font-size: 12.5px; }
-.cartao .comp b { color: #075E39; }
-.cartao .btn { background: #0B7A4B; color: #FFFFFF; border-radius: 12px; padding: 11px; text-align: center; font-weight: 700; margin-top: 8px; }
-.item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #E3EAE6; }
-.item .letra { width: 30px; height: 30px; border-radius: 10px; background: #F0F4F2; display: grid; place-items: center; font-weight: 800; color: #56635D; font-size: 13px; flex-shrink: 0; }
-.item .tx { flex: 1; min-width: 0; }
-.item .tx b { display: block; font-weight: 600; font-size: 13.5px; }
-.item .promo { color: #9A5A00; font-weight: 700; }
-.item .qtd { font-weight: 700; font-variant-numeric: tabular-nums; background: #F0F4F2; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; }
-.legenda-exemplo { text-align: center; font-size: 13px; color: var(--suave); margin-top: 12px; }
-
-/* faixas */
-.faixa { padding-block: 72px; }
-.faixa.cor { background: var(--chao); }
-.faixa h2 { font-size: clamp(30px, 4.4vw, 44px); font-weight: 800; }
-.faixa .intro { margin-top: 12px; color: var(--suave); font-size: 18px; max-width: 40em; }
-
-.passos { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; counter-reset: passo; }
-@media (max-width: 860px) { .passos { grid-template-columns: minmax(0, 1fr); } }
-.passos li { background: var(--bg); border: 1px solid var(--linha); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 10px; counter-increment: passo; }
-.passos li::before { content: counter(passo); width: 40px; height: 40px; border-radius: 50%; background: var(--moeda); color: #3D2800; font-weight: 800; display: grid; place-items: center; font-size: 18px; }
-.passos h3 { font-size: 21px; font-weight: 800; }
-.passos p { color: var(--suave); font-size: 16px; }
-
-.recursos { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
-@media (max-width: 860px) { .recursos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .recursos { grid-template-columns: minmax(0, 1fr); } }
-.recurso { display: flex; gap: 14px; align-items: flex-start; }
-.recurso .ic { width: 44px; height: 44px; border-radius: 14px; background: var(--verdeClaro); color: var(--verdeForte); display: grid; place-items: center; flex-shrink: 0; }
-.recurso .ic svg { width: 22px; height: 22px; }
-.recurso h3 { font-size: 18px; font-weight: 800; }
-.recurso p { color: var(--suave); font-size: 15.5px; margin-top: 4px; }
-
-.privacidade { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; background: var(--verde); color: var(--sobreVerde); border-radius: 28px; padding: 40px; }
-@media (max-width: 640px) { .privacidade { grid-template-columns: minmax(0, 1fr); padding: 28px; } }
-.privacidade svg { width: 72px; height: 72px; }
-.privacidade h2 { font-size: clamp(26px, 3.6vw, 36px); }
-.privacidade p { margin-top: 10px; font-size: 17px; opacity: 0.92; max-width: 44em; }
-.privacidade a { color: var(--sobreVerde); font-weight: 700; }
-
-.perguntas { margin-top: 32px; border-top: 1px solid var(--linha); max-width: 820px; }
-.perguntas details { border-bottom: 1px solid var(--linha); }
-.perguntas summary { cursor: pointer; list-style: none; padding: 18px 0; font-weight: 700; font-size: 18px; display: flex; justify-content: space-between; gap: 16px; }
-.perguntas summary::-webkit-details-marker { display: none; }
-.perguntas summary::after { content: "+"; color: var(--verde); font-size: 24px; line-height: 1; }
-.perguntas details[open] summary::after { content: "−"; }
-.perguntas details p { padding-bottom: 18px; color: var(--suave); max-width: 46em; }
-
-.testar { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: start; }
-@media (max-width: 860px) { .testar { grid-template-columns: minmax(0, 1fr); } }
-.testar ol { margin: 20px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; color: var(--suave); }
-.testar ol b { color: var(--tinta); }
-.testar ol.passos-teste, .passos-teste { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; counter-reset: passo; }
-.passos-teste li { background: var(--bg); border: 1px solid var(--linha); border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
-.passos-teste li b { color: var(--tinta); font-size: 17px; }
-.passos-teste li span { color: var(--suave); font-size: 15px; }
-.passos-teste li .botao { align-self: flex-start; margin-top: 4px; }
-.det-teste { margin-top: 14px; color: var(--suave); font-size: 15px; }
-.det-teste a { color: var(--verdeForte); font-weight: 700; }
-.caixa-email { background: var(--bg); border: 1px solid var(--linha); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 12px; }
-.caixa-email .email { font-size: 22px; font-weight: 800; color: var(--verdeForte); word-break: break-all; user-select: all; }
-.caixa-email .det { color: var(--suave); font-size: 14.5px; }
-.insta { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
-#copiado { font-size: 14px; font-weight: 700; color: var(--verdeForte); min-height: 1.4em; }
-
-.rodape { border-top: 1px solid var(--linha); padding-block: 32px 48px; font-size: 15px; color: var(--suave); }
-.rodape .miolo { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
-.rodape nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-left: auto; }
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
-html { scroll-behavior: smooth; }
-section[id] { scroll-margin-top: 80px; }
+@media(min-width:561px) and (max-width:860px){.recursos li:not(.casa):not(.notas){grid-column:span 6}.recursos li:last-child{grid-column:1/-1!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="topo">
-  <div class="miolo">
-    <a class="marca" href="#inicio" aria-label="Cotou, início">
-      <svg viewBox="0 0 192 192" aria-hidden="true"><rect width="192" height="192" rx="44" fill="#0B7A4B"></rect><path d="M145 55 A64 64 0 1 0 145 137" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" fill="none"></path><circle cx="96" cy="96" r="38" fill="#E8A317"></circle><text x="96" y="108" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="35" fill="#075E39">R$</text></svg>
-      Cotou
-    </a>
-    <nav aria-label="Seções">
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#perguntas">Perguntas</a>
-      <a class="botao" href="#baixar">Baixar o app</a>
-    </nav>
+<a class="pular" href="#como-funciona">Pular para o conteúdo</a>
+<header id="topo"><div class="miolo">
+  <a class="marca" href="#inicio"><img src="icone-512.png" alt="">Cotou</a>
+  <nav aria-label="Seções"><a href="#como-funciona">Como funciona</a><a href="#iphone">No iPhone</a><a href="#perguntas">Perguntas</a><a class="botao" href="#baixar">Baixar</a></nav>
+</div></header>
+
+<main>
+<section class="historia" id="inicio">
+  <div class="palco" id="palco"><img class="reserva" id="reserva" src="telas/lista.jpg" alt="Tela do Cotou com a lista de compras" width="776" height="1430" style="width:auto"></div>
+  <div class="textos" id="textos">
+    <div class="cenaTexto"><div><div class="bloco">
+      <h1>Anote o que acabou. O Cotou diz onde comprar mais barato hoje.</h1>
+      <p>Ele confere os preços dos mercados que entregam no seu CEP, para receber em casa ou ir à loja.</p>
+      <div class="acoes">
+        <a class="botao principal" href="https://play.google.com/store/apps/details?id=app.cotou"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.4v17.2c0 .7.7 1 1.3.7l14-8.4c.6-.4.6-1.3 0-1.7l-14-8.4c-.6-.4-1.3 0-1.3.6Z"/></svg>Baixar no Google Play</a>
+        <a class="botao contorno" href="#iphone">Usar no iPhone</a>
+      </div>
+      <div class="demo"><b id="pergunta">Experimente: o que acabou na sua casa?</b>
+        <div class="fichas" id="fichas" role="group" aria-labelledby="pergunta"></div>
+        <output id="conta" aria-live="polite">Toque num produto e veja ele entrar na lista. Preços de exemplo.</output></div>
+    </div></div></div>
+    <div class="cenaTexto" id="como-funciona"><div><div class="bloco"><h2>Acabou? Anote na hora.</h2><p>Escreva o item ou leia o código de barras da embalagem. A lista vai se montando sozinha ao longo da semana, guardada na sua conta.</p></div></div></div>
+    <div class="cenaTexto"><div><div class="bloco"><h2>O Cotou compara a lista inteira.</h2><p>Ele pesquisa nos sites dos mercados que entregam no seu CEP e soma tudo, com o frete na conta. Você vê o total de cada um.</p></div></div></div>
+    <div class="cenaTexto"><div><div class="bloco"><h2>Vai à loja? Leve o preço certo.</h2><p>Notas fiscais recentes ajudam a mostrar quanto custa na prateleira, e não só no site. Marque o que já pegou enquanto anda pelo mercado.</p></div></div></div>
+    <div class="cenaTexto"><div><div class="bloco"><h2>No fim do mês, a conta fecha.</h2><p>Leia o QR code da nota fiscal e acompanhe quanto gastou, mês a mês, sem digitar nada.</p></div></div></div>
   </div>
-</header>
+</section>
 
-<main id="inicio">
-  <section class="abertura">
-    <div class="miolo">
-      <div>
-        <h1>Anote o que acabou. O Cotou diz <em>onde comprar mais barato hoje.</em></h1>
-        <p class="sub">Uma lista de compras que confere os preços dos mercados que entregam no seu CEP. Na hora de comprar, você já sabe onde sai mais barato, para receber em casa ou ir à loja.</p>
-        <div class="acoes">
-          <a class="botao" href="https://play.google.com/store/apps/details?id=app.cotou">Baixar na Play Store</a>
-          <a class="botao leve" href="#como-funciona">Como funciona</a>
-        </div>
-        <div class="selos">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Grátis no lançamento</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Sua conta guarda tudo</span>
-        </div>
-      </div>
-      <div>
-        <div class="celular" role="img" aria-label="Tela do app de exemplo: lista com 6 itens, mais barato hoje R$ 136,00, R$ 20,20 a menos que ontem">
-          <div class="tela" aria-hidden="true">
-            <div><div class="titulo">Próxima compra</div><div class="det">6 itens · 24 mercados entregam aqui</div></div>
-            <div class="cartao">
-              <div class="segmento"><span class="on">Receber em casa</span><span>Ir à loja</span></div>
-              <span class="rot">Mais barato hoje</span>
-              <span class="valor">R$ 136,00</span>
-              <span class="det" style="color:#13201B"><b>Mercado da Esquina</b> · todos os 6 itens · frete grátis</span>
-              <span class="comp">Ontem R$ 156,20 · <b>hoje R$ 20,20 a menos ↓</b></span>
-              <span class="btn">Ver compra no Mercado da Esquina →</span>
-            </div>
-            <div>
-              <div class="item"><span class="letra">C</span><span class="tx"><b>café 500g</b><span class="det">SÁB · R$ 15,19 · <span class="promo">−16% hoje</span></span></span><span class="qtd">2</span></div>
-              <div class="item"><span class="letra">L</span><span class="tx"><b>leite integral 1l</b><span class="det">DOM · R$ 4,69</span></span><span class="qtd">12</span></div>
-              <div class="item"><span class="letra">T</span><span class="tx"><b>tomate</b><span class="det">ONTEM · R$ 5,99/kg</span></span><span class="qtd">1 kg</span></div>
-            </div>
-          </div>
-        </div>
-        <p class="legenda-exemplo">Tela do app com preços de exemplo.</p>
-      </div>
-    </div>
-  </section>
+<section class="faixa clara" id="recursos"><div class="miolo">
+  <div class="abre"><h2>Feito para quem faz compra de verdade</h2><p>Para a casa inteira, com vale, com nota e com pressa.</p></div>
+  <ul class="recursos">
+    <li class="casa"><h3>A casa toda na mesma lista</h3><p>Chame quem mora com você. Todos anotam na mesma lista, e o que foi comprado sai para todo mundo.</p>
+      <div class="linhaCasa"><div><span>A</span>Café 500 g<i>Ana anotou</i></div><div><span>B</span>Leite integral, 6 un.<i>Beto anotou</i></div></div></li>
+    <li class="notas"><h3>Preço de prateleira</h3><p>O site diz um preço, a loja às vezes cobra outro. As notas recentes mostram a diferença.</p>
+      <div class="barras"><div>Café no site<span>R$ 18,90</span><u style="--w:100%"></u></div><div>Café na nota<span>R$ 15,19</span><u style="--w:80%"></u></div></div><p class="nota">Valores de exemplo.</p></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M15.5 15h2.5"/></svg><h3>Vale-alimentação</h3><p>Cadastre o seu vale e veja primeiro os mercados que aceitam.</p></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M17.5 6v12M20.5 6v12"/></svg><h3>Código de barras</h3><p>Aponte para a embalagem e o produto exato entra na lista, com marca e tamanho.</p></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15zM10 21h4"/></svg><h3>Ele avisa quando termina</h3><p>No Android, use o celular para outra coisa enquanto o Cotou pesquisa.</p></li>
+  </ul>
+</div></section>
 
-  <section class="faixa cor" id="como-funciona">
-    <div class="miolo">
-      <h2>Como funciona</h2>
-      <p class="intro">Você não precisa sentar para montar a lista. É só anotar quando algo acaba, em qualquer dia.</p>
-      <ol class="passos">
-        <li><h3>Anote o que acabou</h3><p>Escreva o item ou leia o código de barras da embalagem. A lista fica guardada na sua conta.</p></li>
-        <li><h3>O app confere os preços</h3><p>O Cotou pesquisa a sua lista nos sites dos mercados que entregam no seu CEP e avisa quando os preços chegam.</p></li>
-        <li><h3>Compre onde sai mais barato</h3><p>Para receber em casa, com o frete na conta. Ou para ir à loja, com a distância e uma lista por corredor.</p></li>
-      </ol>
-    </div>
-  </section>
+<section class="faixa menta" id="iphone"><div class="miolo iphone">
+  <div><h2>No iPhone, o Cotou funciona pela internet</h2><p>Não está na App Store: você abre no Safari e põe o ícone na tela de início. Depois é só tocar, como em qualquer app.</p>
+    <p>Nesta versão, a leitura da nota fiscal, os avisos e parte dos mercados de bairro ficam só no Android.</p>
+    <a class="botao verde" href="https://app.cotou.app">Abrir o Cotou no iPhone</a></div>
+  <ol class="passos">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><div><b>Abra app.cotou.app no Safari</b><span>É o navegador que já vem no iPhone.</span></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M8 10H5v11h14V10h-3"/></svg><div><b>Toque em Compartilhar</b><span>O quadrado com a seta para cima.</span></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><div><b>Escolha “Adicionar à Tela de Início”</b><span>O ícone do Cotou aparece junto dos outros apps.</span></div></li>
+  </ol>
+</div></section>
 
-  <section class="faixa">
-    <div class="miolo">
-      <h2>Feito para quem faz compra de verdade</h2>
-      <div class="recursos">
-        <div class="recurso"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg></span><div><h3>Preço de prateleira</h3><p>Notas fiscais recentes mostram quanto custa de verdade na loja, não só no site.</p></div></div>
-        <div class="recurso"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><div><h3>Sua conta</h3><p>Entre com o Google ou com e-mail. Trocou de celular? Sua lista, suas compras e suas notas estão lá.</p></div></div>
-        <div class="recurso"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></svg></span><div><h3>Vale-alimentação</h3><p>Cadastre o seu vale e veja primeiro os mercados que aceitam.</p></div></div>
-        <div class="recurso"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg></span><div><h3>Pode sair do app</h3><p>Enquanto o Cotou pesquisa, use o celular para outra coisa. Ele avisa quando os preços chegarem.</p></div></div>
-        <div class="recurso"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg></span><div><h3>Código de barras</h3><p>Leia a embalagem e o produto exato, com marca e tamanho, entra na lista.</p></div></div>
-        <div class="recurso"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2z"/></svg></span><div><h3>Gastos do mês</h3><p>Leia o QR code da nota fiscal e acompanhe quanto gastou e quanto economizou.</p></div></div>
-      </div>
-    </div>
-  </section>
+<section class="faixa privada"><div class="miolo"><h2>O que é seu continua seu</h2><div><p>Nesta versão, o Cotou usa uma conta (Google ou e-mail) para guardar sua lista, suas compras e suas notas. A Política explica tudo o que ele guarda e com quem conversa, e qualquer mudança é avisada antes.</p><a href="privacidade.html">Ler a Política de Privacidade</a></div></div></section>
 
-  <section class="faixa cor">
-    <div class="miolo">
-      <div class="privacidade">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
-        <div>
-          <h2>Sua privacidade levada a sério</h2>
-          <p>Nesta versão, o Cotou usa uma conta (Google ou e-mail) para guardar sua lista, suas compras e suas notas. Para conferir preços, ele consulta os sites dos mercados como você faria. Tudo o que o app guarda e com quem conversa está explicado na Política de Privacidade, e qualquer mudança é avisada antes. <a href="https://cotou.app/privacidade.html">Leia a Política de Privacidade</a>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="faixa clara" id="perguntas"><div class="miolo duvidas"><h2>Antes de instalar</h2><div>
+  <details open><summary>É de graça?</summary><p>Sim, nesta versão o Cotou é gratuito. Se no futuro surgirem recursos pagos, você vai ser avisado com antecedência pelo próprio app.</p></details>
+  <details><summary>De onde vêm os preços?</summary><p>Dos sites dos mercados que entregam no seu CEP, no momento da consulta. Os preços podem mudar ao longo do dia e, na loja física, podem ser diferentes dos do site.</p></details>
+  <details><summary>Funciona na minha cidade?</summary><p>Funciona onde houver mercados que vendem pela internet e entregam no seu CEP. Hoje são 27 redes de supermercado e mais de 190 mercados de bairro em 18 estados, com mais opções nas capitais e grandes cidades. Informe o seu CEP no app para ver quantos entregam aí.</p></details>
+  <details><summary>O app compra por mim?</summary><p>Não. O Cotou compara. A compra é feita direto com o mercado, no site ou na loja, como você já faz.</p></details>
+  <details><summary>Tem para iPhone?</summary><p>Tem, pela internet, em app.cotou.app. Veja <a href="#iphone">como pôr o ícone na tela de início</a>.</p></details>
+  <details><summary>Como falo com vocês?</summary><p>Pelo “Fale com a gente”, dentro do app, ou por contato@cotou.app.</p></details>
+</div></div></section>
 
-  <section class="faixa" id="perguntas">
-    <div class="miolo">
-      <h2>Perguntas frequentes</h2>
-      <div class="perguntas">
-        <details><summary>É de graça?</summary><p>Sim, nesta versão o Cotou é gratuito. Se no futuro surgirem recursos pagos, você vai ser avisado com antecedência pelo próprio app.</p></details>
-        <details><summary>De onde vêm os preços?</summary><p>Dos sites dos mercados que entregam no seu CEP, no momento da consulta. Os preços podem mudar ao longo do dia e, na loja física, podem ser diferentes dos do site.</p></details>
-        <details><summary>Quais mercados entram na comparação?</summary><p>As redes e os mercados do bairro que vendem pela internet e entregam no seu CEP. Você escolhe quais quer usar nas configurações.</p></details>
-        <details><summary>Funciona na minha cidade?</summary><p>Funciona em todo o Brasil onde houver mercados que vendem pela internet e entregam no seu CEP. Hoje são 28 redes de supermercado e cerca de 185 mercados de bairro em 18 estados, com mais opções nas capitais e grandes cidades. É só informar o seu CEP para ver quantos mercados entregam aí.</p></details>
-        <details><summary>O app compra por mim?</summary><p>Não. O Cotou compara. A compra é feita direto com o mercado, no site ou na loja, como você já faz.</p></details>
-        <details><summary>Tem para iPhone?</summary><p>Por enquanto, só para Android.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="faixa cor" id="baixar">
-    <span id="testar"></span>
-    <div class="miolo testar">
-      <div>
-        <h2>Baixe o Cotou</h2>
-        <p class="intro">O Cotou está na Play Store para celulares Android. É só instalar, criar a conta e informar o seu CEP.</p>
-        <ol class="passos-teste">
-          <li><b>Instale pela Play Store</b><span>Busque “Cotou” ou toque no botão. As atualizações chegam sozinhas.</span><a class="botao" href="https://play.google.com/store/apps/details?id=app.cotou">Baixar na Play Store</a></li>
-          <li><b>Crie sua conta</b><span>Com o Google ou com e-mail. Sua lista, suas compras e suas notas ficam guardadas nela.</span></li>
-          <li><b>Monte a primeira lista</b><span>Informe o CEP, anote o que acabou e veja onde a compra sai mais barata.</span></li>
-        </ol>
-        <p class="det-teste">Gratuito nesta versão. Por enquanto, só para Android.</p>
-      </div>
-      <div class="caixa-email">
-        <span class="email">Já testava o Cotou?</span>
-        <span class="det"><b>Obrigado!</b> Você não precisa fazer nada: o app continua o mesmo, com a mesma conta, e as atualizações chegam pela Play Store.</span>
-        <span class="det"><b>Dúvida ou sugestão?</b> Use o “Fale com a gente” dentro do app ou escreva para contato@cotou.app.</span>
-        <a class="botao leve" href="https://play.google.com/store/apps/details?id=app.cotou">Abrir na Play Store</a>
-      </div>
-    </div>
-  </section>
+<section class="final faixa" id="baixar"><span id="testar" style="display:block;scroll-margin-top:140px;grid-column:1/-1"></span><div class="miolo"><div><h2>Sua próxima compra pode sair mais barata</h2><p>Instale, crie a conta e informe o seu CEP. Gratuito nesta versão.</p>
+  <div class="acoes"><a class="botao principal" href="https://play.google.com/store/apps/details?id=app.cotou">Baixar no Google Play</a><a class="botao contorno" href="https://app.cotou.app">Abrir no iPhone</a></div></div>
+  <div id="sacola"><img src="icone-512.png" alt=""></div></div></section>
 </main>
-
-<footer class="rodape">
-  <div class="miolo">
-    <span>© 2026 Cotou</span>
-    <span>contato@cotou.app</span>
-    <nav aria-label="Documentos">
-      <a href="https://cotou.app/privacidade.html">Privacidade</a>
-      <a href="https://cotou.app/termos.html">Termos de Uso</a>
-      <a class="insta" href="https://www.instagram.com/cotou.app/" aria-label="Cotou no Instagram, @cotou.app"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@cotou.app</a>
-    </nav>
-  </div>
-</footer>
-
+<footer><div class="miolo"><a class="marca" href="#inicio"><img src="icone-512.png" alt="">Cotou</a><span>© 2026 Cotou</span><a href="mailto:contato@cotou.app">contato@cotou.app</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de Uso</a><a href="https://www.instagram.com/cotou.app/">Instagram</a></div></footer>
+<script src="site.js"></script>
 <!-- Cloudflare Web Analytics: conta visitas sem cookies e sem identificar ninguém --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d9c60cd35526443e93c724b9c30d157c"}'></script>
 </body>
 </html>
