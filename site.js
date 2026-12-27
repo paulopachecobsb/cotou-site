@@ -178,6 +178,7 @@
       },
     };
 
+    let estreito = false, aberto = { topo: 0, k: 0.7, x: 1.5, linha: 1, tam: 0.8, cabe: 1430 }, passo = 0, alvoPasso = 0, mx = 0, my = 0, amx = 0, amy = 0, giro = 0, arrasto = null;
     // ---------- celular ----------
     const LT = 2.5, AT = (LT * 1430) / 776;
     // Tela 0: a lista da demonstração, desenhada na hora.
@@ -197,10 +198,11 @@
       if (m) { txt("Mais barato hoje", 82, 324, 28, "#0B7A4B", 800); txt(real(m.total).replace(/\s/g, " "), 78, 404, 74, "#0C1A14", 800); txt(`${m.nome} · ${n === 1 ? "1 item" : n + " itens"}`, 82, 456, 29, "#4C6156"); }
       else { txt("Sua lista está vazia", 82, 368, 40, "#0C1A14", 800); txt("Anote o que acabou em casa", 82, 420, 30, "#4C6156"); }
       if (n) {
-        red(46, 520, 684, 26 + n * 96, 34, "#fff");
+        const passoLinha = estreito ? Math.max(62, Math.min(96, (aberto.cabe - 570) / 6)) : 96; // no celular, os seis itens cabem na parte visível
+        red(46, 520, 684, 26 + n * passoLinha, 34, "#fff");
         itens.forEach((p, i) => {
-          const y = 520 + 13 + i * 96; if (i) { x.fillStyle = "#E3EDE7"; x.fillRect(82, y, 612, 2); }
-          txt(p.nome, 82, y + 58, 31, "#0C1A14"); txt(real(p.precos[MERCADOS.indexOf(m.nome)]).replace(/\s/g, " "), 694, y + 58, 30, "#0B7A4B", 800, "right");
+          const y = 520 + 13 + i * passoLinha, base = y + passoLinha / 2 + 10; if (i) { x.fillStyle = "#E3EDE7"; x.fillRect(82, y, 612, 2); }
+          txt(p.nome, 82, base, 31, "#0C1A14"); txt(real(p.precos[MERCADOS.indexOf(m.nome)]).replace(/\s/g, " "), 694, base, 30, "#0B7A4B", 800, "right");
         });
       }
       red(46, 1186, 684, 96, 28, n ? "#FFE08A" : "rgba(255,255,255,.35)"); txt("Ver onde comprar", 388, 1246, 33, n ? "#3A2A00" : "#fff", 800, "center");
@@ -229,9 +231,11 @@
     const cena = new T.Scene(); luzes(cena);
     const camera = new T.PerspectiveCamera(28, 1, 0.1, 100); camera.position.z = 15;
     const conjunto = grupo(celular); cena.add(conjunto);
+    const marcaCerto = new T.SpriteMaterial({ depthTest: false, map: tela(128, 128, (x) => { x.fillStyle = "#fff"; x.beginPath(); x.arc(64, 64, 62, 0, 7); x.fill(); x.fillStyle = "#0B7A4B"; x.beginPath(); x.arc(64, 64, 52, 0, 7); x.fill(); x.strokeStyle = "#fff"; x.lineWidth = 13; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(40, 66); x.lineTo(57, 83); x.lineTo(89, 47); x.stroke(); }) });
     const soltos = [...PRODUTOS.map((p) => p.id), "moeda", "moeda", "moeda"].map((id, i, todos) => {
-      const o = FAZ[id](), g = grupo(o); conjunto.add(g); o.traverse((x) => (x.userData.id = id));
-      return { id, g, o, fase: i * 1.7, angulo: i < 6 ? (i / 6) * Math.PI * 2 + 0.5 : 0, ordem: i - 6, tam: id === "moeda" ? 1 : 0.92, voo: 1 };
+      const o = FAZ[id](), certo = new T.Sprite(marcaCerto), g = grupo(o, certo); conjunto.add(g); g.traverse((x) => (x.userData.id = id));
+      certo.position.set(0.5, 0.62, 0.8); certo.scale.setScalar(0.46); certo.visible = false;
+      return { id, g, o, certo, fase: i * 1.7, angulo: i < 6 ? (i / 6) * Math.PI * 2 + 0.5 : 0, ordem: i - 6, tam: id === "moeda" ? 1 : 0.92, voo: 1 };
     });
     // Cada cena: giro do celular e abertura da roda de produtos.
     const CENAS = [
@@ -241,7 +245,6 @@
       { ry: 0.44, rx: 0.1, rz: -0.05, roda: 3.14, moedas: 0 },
       { ry: -0.3, rx: 0.05, rz: 0.03, roda: 4.2, moedas: 1 },
     ];
-    let estreito = false, topoDoCelular = 0, passo = 0, alvoPasso = 0, mx = 0, my = 0, amx = 0, amy = 0, giro = 0, arrasto = null;
     const suave = (t) => t * t * (3 - 2 * t), mistura = (a, b, t) => a + (b - a) * t;
 
     aoMudar = (id, entrou) => {
@@ -261,8 +264,9 @@
       celular.position.y = Math.sin(b * 0.9) * 0.06;
       if (estreito) { // celular: embaixo na abertura, em cima depois
         const cima = suave(Math.min(1, Math.max(0, passo / 0.8)));
-        const k = mistura(0.7, 0.76, cima);
-        conjunto.position.set(0, mistura(topoDoCelular - (AT / 2 + 0.12) * k, 0.72, cima), 0); conjunto.scale.setScalar(k);
+        const k = mistura(aberto.k, 0.76, cima);
+        conjunto.position.set(0, mistura(aberto.topo - (AT / 2 + 0.12) * k, 0.72, cima), 0); conjunto.scale.setScalar(k);
+        celular.rotation.y = mistura(-0.16 + amx * 0.1 + giro, celular.rotation.y, cima); celular.rotation.z *= cima;
       } else { conjunto.position.set(Math.min(3.2, camera.aspect * 1.72), -0.22, 0); conjunto.scale.setScalar(Math.min(1, camera.aspect * 0.64)); }
       const rx = estreito ? 1.86 : 2.2, ry = estreito ? mistura(1.9, 2.6, Math.min(1, passo)) : 2.75, roda = q("roda"), moedas = q("moedas");
       for (const s of soltos) {
@@ -273,14 +277,21 @@
           s.o.rotation.y = b * 1.4 + s.fase; s.g.scale.setScalar(Math.max(0.001, moedas)); continue;
         }
         const a = s.angulo + roda, casa = V(Math.cos(a) * rx * (1 + 0.12 * Math.cos(a * 2)), Math.sin(a) * ry + w * 0.12, mistura(-1, 0.6, suave(Math.min(1, Math.abs(Math.cos(a)) * 1.5)))); // em cima e embaixo, atrás do celular
-        let k = 1;
+        let k = 1, tam = estreito ? s.tam * 0.86 : s.tam;
+        if (estreito && passo < 0.8) {
+          const j = soltos.indexOf(s), cima = suave(Math.min(1, passo / 0.8));
+          casa.lerp(V((j % 2 ? 1 : -1) * aberto.x, AT / 2 + 0.12 - (Math.floor(j / 2) + 0.5) * aberto.linha + w * 0.05, 0.2), 1 - cima);
+          casa.z -= Math.sin(cima * Math.PI) * 2; // na troca de cena, passam por trás do celular
+          tam = mistura(aberto.tam, tam, cima);
+        }
+        s.certo.visible = estreito && lista.has(s.id) && passo < 0.1 && s.voo >= 1;
         if (s.voo < 1) { // voa até a tela, some e volta para a roda
           s.voo = Math.min(1, s.voo + dt / 1.15);
           const ida = Math.min(1, s.voo / 0.4), volta = Math.max(0, (s.voo - 0.55) / 0.45);
           if (!volta) { casa.lerp(V(0, 0.1, 0.5), suave(ida)); casa.z += Math.sin(ida * Math.PI) * 1.6; k = 1 - suave(Math.max(0, (ida - 0.55) / 0.45)); }
           else k = 1 + Math.pow(2, -9 * volta) * Math.sin((volta * 9 - 0.75) * 2.1) * (volta < 1 ? 1 : 0);
         }
-        s.g.position.copy(casa); s.g.scale.setScalar(Math.max(0.001, k * s.tam * (estreito ? 0.86 : 1)));
+        s.g.position.copy(casa); s.g.scale.setScalar(Math.max(0.001, k * tam));
         s.o.rotation.set(0.18 + Math.sin(b * 0.5 + s.fase) * 0.16, Math.sin(b * 0.45 + s.fase * 2) * 0.5 + amx * 0.4 + (1 - s.voo) * 6, Math.sin(b * 0.6 + s.fase) * 0.14 + (s.id === "oleo" ? 0.22 : -0.08));
       }
       r.render(cena, camera);
@@ -321,8 +332,11 @@
       r.setPixelRatio(Math.min(devicePixelRatio || 1, estreito ? 1.75 : 2)); r.setSize(w, h, false);
       cam.aspect = w / h; cam.updateProjectionMatrix();
       if (estreito && onde === palco) { // no celular, o aparelho começa logo abaixo do botão de baixar
-        const a = document.querySelector(".acoes").getBoundingClientRect().bottom - $("textos").getBoundingClientRect().top + 20;
-        topoDoCelular = (0.5 - a / h) * 2 * Math.tan((14 * Math.PI) / 180) * 15;
+        const a = document.querySelector(".toque").getBoundingClientRect().bottom - $("textos").getBoundingClientRect().top + 16;
+        const alto = 2 * Math.tan((14 * Math.PI) / 180) * 15, largo = alto * camera.aspect, k = Math.min(0.92, (largo * 0.46) / (LT + 0.24)), meio = ((LT + 0.24) / 2) * k;
+        const linha = Math.min(1.5, ((1 - a / h) * alto) / 3), x = Math.min((largo / 2 + meio) / 2, meio + 0.85); // três produtos de cada lado, sem cobrir a tela
+        aberto = { topo: (0.5 - a / h) * alto, k, x: x / k, linha: linha / k, tam: Math.min(0.92, (linha * 0.92) / (1.9 * k), ((largo / 2 - meio) * 0.92) / (1.5 * k)), cabe: (((1 - a / h) * alto) / k - 0.12) * (1430 / AT) };
+        pintarLista();
       }
       camera2.position.z = camera2.aspect < 1 ? 13 : 11;
     }

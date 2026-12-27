@@ -54,6 +54,7 @@ header .botao{min-height:44px;padding:0 18px;font-size:15px;border-radius:13px;b
 .palco::before{content:"";position:absolute;width:min(90vw,860px);aspect-ratio:1;right:-4%;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,240,180,.42),rgba(255,240,180,0) 62%)}
 .reserva{position:absolute;right:14%;top:14%;height:76%;border-radius:36px;border:10px solid #10231A;box-shadow:0 40px 70px -30px rgba(0,30,16,.8)}
 .com3d .reserva{display:none}
+.toque{display:none}
 body:not(.com3d) canvas{display:none}
 .textos{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
 .cenaTexto{min-height:100vh;min-height:100svh;padding:92px var(--lado) 40px;display:flex;align-items:center}
@@ -126,8 +127,12 @@ footer .miolo{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}foote
   .cenaTexto:first-child>div{display:flex}
   .cenaTexto:first-child .bloco{display:flex;flex-direction:column;width:100%;max-width:none}
   h1{font-size:clamp(1.85rem,8.4vw,2.9rem)}
-  .cenaTexto:first-child .demo{margin:auto -6px 0;padding:14px 14px 12px;border-radius:24px;background:#05462B;max-width:none}
-  .demo b{font-size:15px}.demo output{font-size:14px;margin-top:10px}.fichas{gap:7px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.fichas button{padding:0 14px;flex:none}
+  /* No celular não há painel: a pessoa toca nos produtos em 3D. As fichas ficam só para teclado e leitor de tela. */
+  .largo{display:none}
+  @media(max-height:560px){.cenaTexto:first-child p:not(.toque){display:none}}
+  .toque{display:block;visibility:hidden;margin:14px 0 0;font-size:14px;font-weight:700;color:var(--moeda);text-align:center}.com3d .toque{visibility:visible}
+  .demo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .demo:has(:focus-visible){position:static;width:auto;height:auto;clip-path:none;margin-top:12px;padding:12px;border-radius:20px;background:#05462B}
   .cenaTexto:not(:first-child) .bloco{background:#fff;color:var(--tinta);border-radius:26px;padding:22px 22px 24px;box-shadow:0 20px 40px -20px rgba(0,30,16,.6);margin:auto;max-width:520px}
   .cenaTexto:not(:first-child) p{margin-top:8px;color:var(--cinza)}
   .cenaTexto h2{font-size:1.75rem}
@@ -154,12 +159,12 @@ footer .miolo{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}foote
   <div class="textos" id="textos">
     <div class="cenaTexto"><div><div class="bloco">
       <h1>Anote o que acabou. O Cotou diz onde comprar mais barato hoje.</h1>
-      <p>Ele confere os preços dos mercados que entregam no seu CEP, para receber em casa ou ir à loja.</p>
+      <p>Ele confere os preços dos mercados que entregam no seu CEP<span class="largo">, para receber em casa ou ir à loja</span>.</p>
       <div class="acoes">
         <a class="botao principal" href="https://play.google.com/store/apps/details?id=app.cotou"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.4v17.2c0 .7.7 1 1.3.7l14-8.4c.6-.4.6-1.3 0-1.7l-14-8.4c-.6-.4-1.3 0-1.3.6Z"/></svg>Baixar no Google Play</a>
         <a class="botao contorno" href="#iphone">Usar no iPhone</a>
       </div>
-      <div class="demo"><b id="pergunta">Experimente: o que acabou na sua casa?</b>
+      <p class="toque">Toque nos produtos. Preços de exemplo.</p><div class="demo"><b id="pergunta">Experimente: o que acabou na sua casa?</b>
         <div class="fichas" id="fichas" role="group" aria-labelledby="pergunta"></div>
         <output id="conta" aria-live="polite">Toque num produto e veja ele entrar na lista. Preços de exemplo.</output></div>
     </div></div></div>
